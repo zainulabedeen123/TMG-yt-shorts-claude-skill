@@ -13,4 +13,4 @@ for d in "$here"/skills/*/; do
   echo "installed  $name  ->  $target/$name"
 done
 echo
-echo "Done. Restart Claude Code, then ask it: 'check my setup for the red italic style'."
+echo "Done. Restart Claude Code, then ask it: 'check my setup for the TMG styles'."

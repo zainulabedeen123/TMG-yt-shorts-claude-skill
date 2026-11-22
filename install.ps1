@@ -12,4 +12,4 @@ Get-ChildItem -Directory $src | ForEach-Object {
     Write-Host ("installed  " + $_.Name + "  ->  " + $dest)
 }
 Write-Host ""
-Write-Host "Done. Restart Claude Code, then ask it: 'check my setup for the red italic style'."
+Write-Host "Done. Restart Claude Code, then ask it: 'check my setup for the TMG styles'."

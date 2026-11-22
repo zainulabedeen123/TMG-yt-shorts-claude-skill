@@ -7,6 +7,7 @@ Claude Code skills that turn **footage + a script** into a finished vertical Sho
 | Style | Skill name | Preview | Best for |
 |---|---|---|---|
 | **[Red Italic](skills/red-italic-reel/)** | `red-italic-reel` | [![Red Italic](skills/red-italic-reel/preview/poster.jpg)](skills/red-italic-reel/preview/preview.mp4) | Personal stories, milestones, channel intros. Light studio, huge red italic words behind the head, cards, counters, orbit of clips. [Watch the example](skills/red-italic-reel/preview/preview.mp4) |
+| **[Electric Blue](skills/electric-blue-reel/)** | `electric-blue-reel` | [![Electric Blue](skills/electric-blue-reel/preview/poster.jpg)](skills/electric-blue-reel/preview/preview.mp4) | Explainers and warnings with real sources (news, research, AI tools). Black spotlight stage, glowing electric-blue words, editor selection boxes, glass panel, real screenshots as full-screen worlds. [Watch the example](skills/electric-blue-reel/preview/preview.mp4) |
 
 More styles will be added here, one row each.
 
@@ -16,7 +17,7 @@ You need access to this repository, and [Claude Code](https://claude.com/claude-
 
 **Easiest:** open Claude Code and say:
 
-> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic style.
+> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic and electric blue styles.
 
 **By hand, Windows (PowerShell):**
 
@@ -50,11 +51,11 @@ Claude checks this for you (`scripts/check_setup.py` in each skill) and installs
 
 Give Claude your footage and script and name the style:
 
-> Make this in the red italic style. Footage: `C:\Videos\ep12\take.mp4`. Script: ...
+> Make this in the electric blue style (or: red italic style). Footage: `C:\Videos\ep12\take.mp4`. Script: ...
 
 Add real thumbnails, clips, logos or badges if you have them. Each style's page says exactly what footage it expects.
 
-To confirm a new computer is set up correctly, ask Claude to **"rebuild the red italic worked example"** and compare the result with the preview.
+To confirm a new computer is set up correctly, ask Claude to **"rebuild the red italic worked example"** (or the electric blue one) and compare the result with the preview.
 
 ## Update
 

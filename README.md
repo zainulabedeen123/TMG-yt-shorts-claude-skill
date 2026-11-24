@@ -8,6 +8,7 @@ Claude Code skills that turn **footage + a script** into a finished vertical Sho
 |---|---|---|---|
 | **[Red Italic](skills/red-italic-reel/)** | `red-italic-reel` | [![Red Italic](skills/red-italic-reel/preview/poster.jpg)](skills/red-italic-reel/preview/preview.mp4) | Personal stories, milestones, channel intros. Light studio, huge red italic words behind the head, cards, counters, orbit of clips. [Watch the example](skills/red-italic-reel/preview/preview.mp4) |
 | **[Electric Blue](skills/electric-blue-reel/)** | `electric-blue-reel` | [![Electric Blue](skills/electric-blue-reel/preview/poster.jpg)](skills/electric-blue-reel/preview/preview.mp4) | Explainers and warnings with real sources (news, research, AI tools). Black spotlight stage, glowing electric-blue words, editor selection boxes, glass panel, real screenshots as full-screen worlds. [Watch the example](skills/electric-blue-reel/preview/preview.mp4) |
+| **[Meadow UI](skills/meadow-ui/)** | `meadow-ui` | [![Meadow UI](skills/meadow-ui/preview/poster.jpg)](skills/meadow-ui/preview/preview.mp4) | Voiceover-driven explainers, tutorials and AI-tool stories, **Shorts (9:16) and long-form YouTube (16:9)**. 100% motion graphics: macOS/iOS windows, Dock, cursor clicks with halftone ripples, real screenshots in browser windows, frosted tiles, 3D layers, word-by-word captions on a sky-and-meadow wallpaper. [Watch 9:16](skills/meadow-ui/preview/preview.mp4) · [Watch 16:9](skills/meadow-ui/preview/preview_long.mp4) |
 
 More styles will be added here, one row each.
 
@@ -17,7 +18,7 @@ You need access to this repository, and [Claude Code](https://claude.com/claude-
 
 **Easiest:** open Claude Code and say:
 
-> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic and electric blue styles.
+> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue and meadow UI styles.
 
 **By hand, Windows (PowerShell):**
 
@@ -52,6 +53,10 @@ Claude checks this for you (`scripts/check_setup.py` in each skill) and installs
 Give Claude your footage and script and name the style:
 
 > Make this in the electric blue style (or: red italic style). Footage: `C:\Videos\ep12\take.mp4`. Script: ...
+
+Meadow UI needs no footage, only the voiceover:
+
+> Make this in the meadow UI style, 9:16 (or: 16:9 long form). Voiceover: `C:\Videos\ep12\vo.wav`. Script: ...
 
 Add real thumbnails, clips, logos or badges if you have them. Each style's page says exactly what footage it expects.
 
@@ -89,4 +94,4 @@ Rules that keep a style shareable:
 ## Notes
 
 - This repository is private: it contains Zain's footage and channel material in the worked examples.
-- Sound effects in `template/assets/sfx/` are the ones bundled with the HyperFrames `media-use` skill.
+- Sound effects in Red Italic and Electric Blue (`template/assets/sfx/`) are the ones bundled with the HyperFrames `media-use` skill. Meadow UI's sound kit, music bed and wallpaper are synthesised by its own tools (no samples); its font is Inter (SIL Open Font License, included).

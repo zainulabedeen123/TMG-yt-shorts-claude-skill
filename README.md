@@ -10,6 +10,7 @@ Claude Code skills that turn **footage + a script** into a finished vertical Sho
 | **[Electric Blue](skills/electric-blue-reel/)** | `electric-blue-reel` | [![Electric Blue](skills/electric-blue-reel/preview/poster.jpg)](skills/electric-blue-reel/preview/preview.mp4) | Explainers and warnings with real sources (news, research, AI tools). Black spotlight stage, glowing electric-blue words, editor selection boxes, glass panel, real screenshots as full-screen worlds. [Watch the example](skills/electric-blue-reel/preview/preview.mp4) |
 | **[Meadow UI](skills/meadow-ui/)** | `meadow-ui` | [![Meadow UI](skills/meadow-ui/preview/poster.jpg)](skills/meadow-ui/preview/preview.mp4) | Voiceover-driven explainers, tutorials and AI-tool stories, **Shorts (9:16) and long-form YouTube (16:9)**. 100% motion graphics: macOS/iOS windows, Dock, cursor clicks with halftone ripples, real screenshots in browser windows, frosted tiles, 3D layers, word-by-word captions on a sky-and-meadow wallpaper. [Watch 9:16](skills/meadow-ui/preview/preview.mp4) · [Watch 16:9](skills/meadow-ui/preview/preview_long.mp4) |
 
+| **[Pop Type](skills/pop-type/)** | `pop-type` | [![Pop Type](skills/pop-type/preview/poster.jpg)](skills/pop-type/preview/preview.mp4) | Voiceover-only intros, stories and explainers as **Reels/Shorts (9:16), square posts (1:1) or long-form YouTube (16:9)**. Kinetic words that pop in crooked and snap straight, one world per sentence (white, sky, amber spotlight, navy, black), 3D emoji, an app-icon orbit, a $ stepper, a glowing-caret typewriter, an AI composer, iMessage bubbles, an app carousel, motion-blur whips and a glowing end card. [Watch 9:16](skills/pop-type/preview/preview.mp4) · [1:1](skills/pop-type/preview/preview_square.mp4) · [16:9](skills/pop-type/preview/preview_long.mp4) |
 More styles will be added here, one row each.
 
 ## Install (once per computer)
@@ -18,7 +19,7 @@ You need access to this repository, and [Claude Code](https://claude.com/claude-
 
 **Easiest:** open Claude Code and say:
 
-> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue and meadow UI styles.
+> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue, meadow UI and pop type styles.
 
 **By hand, Windows (PowerShell):**
 
@@ -58,6 +59,10 @@ Meadow UI needs no footage, only the voiceover:
 
 > Make this in the meadow UI style, 9:16 (or: 16:9 long form). Voiceover: `C:\Videos\ep12\vo.wav`. Script: ...
 
+Pop Type is voiceover-only too:
+
+> Make this in the pop type style, 9:16 (or: square, or 16:9 long form). Voiceover: `C:\Videos\ep12\vo.wav`. Script: ... Handle: @TheMetaverseGuy
+
 Add real thumbnails, clips, logos or badges if you have them. Each style's page says exactly what footage it expects.
 
 To confirm a new computer is set up correctly, ask Claude to **"rebuild the red italic worked example"** (or the electric blue one) and compare the result with the preview.
@@ -94,4 +99,4 @@ Rules that keep a style shareable:
 ## Notes
 
 - This repository is private: it contains Zain's footage and channel material in the worked examples.
-- Sound effects in Red Italic and Electric Blue (`template/assets/sfx/`) are the ones bundled with the HyperFrames `media-use` skill. Meadow UI's sound kit, music bed and wallpaper are synthesised by its own tools (no samples); its font is Inter (SIL Open Font License, included).
+- Sound effects in Red Italic and Electric Blue (`template/assets/sfx/`) are the ones bundled with the HyperFrames `media-use` skill. Meadow UI's and Pop Type's sound kits, music beds and wallpaper are synthesised by their own tools (no samples); their font is Inter (SIL Open Font License, included). Pop Type's 3D emoji are Microsoft's Fluent Emoji (MIT licence, included).

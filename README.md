@@ -11,6 +11,7 @@ Claude Code skills that turn **footage + a script** into a finished vertical Sho
 | **[Meadow UI](skills/meadow-ui/)** | `meadow-ui` | [![Meadow UI](skills/meadow-ui/preview/poster.jpg)](skills/meadow-ui/preview/preview.mp4) | Voiceover-driven explainers, tutorials and AI-tool stories, **Shorts (9:16) and long-form YouTube (16:9)**. 100% motion graphics: macOS/iOS windows, Dock, cursor clicks with halftone ripples, real screenshots in browser windows, frosted tiles, 3D layers, word-by-word captions on a sky-and-meadow wallpaper. [Watch 9:16](skills/meadow-ui/preview/preview.mp4) · [Watch 16:9](skills/meadow-ui/preview/preview_long.mp4) |
 
 | **[Pop Type](skills/pop-type/)** | `pop-type` | [![Pop Type](skills/pop-type/preview/poster.jpg)](skills/pop-type/preview/preview.mp4) | Voiceover-only intros, stories and explainers as **Reels/Shorts (9:16), square posts (1:1) or long-form YouTube (16:9)**. Kinetic words that pop in crooked and snap straight, one world per sentence (white, sky, amber spotlight, navy, black), 3D emoji, an app-icon orbit, a $ stepper, a glowing-caret typewriter, an AI composer, iMessage bubbles, an app carousel, motion-blur whips and a glowing end card. [Watch 9:16](skills/pop-type/preview/preview.mp4) · [1:1](skills/pop-type/preview/preview_square.mp4) · [16:9](skills/pop-type/preview/preview_long.mp4) |
+| **[Pop Type Talking Head](skills/pop-type-talking-head/)** | `pop-type-talking-head` | [![Pop Type Talking Head](skills/pop-type-talking-head/preview/poster.jpg)](skills/pop-type-talking-head/preview/preview.mp4) | Talking-head footage turned into a Reel/Short **(9:16)** with Pop Type graphics around your real face. The face morphs between a framed card on a blurred background, a split card under interface beats, and a glowing circle under B-roll cards. It adds B-roll of the places and people you mention, an Instagram POV text box and kinetic words over the chest. It also handles the cut from the raw recording (best takes spliced, one clean cut per change) and a natural voice chain with the music well under the voice. [Watch the example](skills/pop-type-talking-head/preview/preview.mp4) |
 More styles will be added here, one row each.
 
 ## Install (once per computer)
@@ -19,7 +20,7 @@ You need access to this repository, and [Claude Code](https://claude.com/claude-
 
 **Easiest:** open Claude Code and say:
 
-> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue, meadow UI and pop type styles.
+> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue, meadow UI, pop type and pop type talking head styles.
 
 **By hand, Windows (PowerShell):**
 
@@ -58,6 +59,10 @@ Give Claude your footage and script and name the style:
 Meadow UI needs no footage, only the voiceover:
 
 > Make this in the meadow UI style, 9:16 (or: 16:9 long form). Voiceover: `C:\Videos\ep12\vo.wav`. Script: ...
+
+Pop Type Talking Head uses your talking-head recording (retakes are fine):
+
+> Make this in the pop type talking head style. Footage: `C:\Videos\ep12\take.mp4`. It's about ... Use B-roll of ...
 
 Pop Type is voiceover-only too:
 
@@ -99,4 +104,4 @@ Rules that keep a style shareable:
 ## Notes
 
 - This repository is private: it contains Zain's footage and channel material in the worked examples.
-- Sound effects in Red Italic and Electric Blue (`template/assets/sfx/`) are the ones bundled with the HyperFrames `media-use` skill. Meadow UI's and Pop Type's sound kits, music beds and wallpaper are synthesised by their own tools (no samples); their font is Inter (SIL Open Font License, included). Pop Type's 3D emoji are Microsoft's Fluent Emoji (MIT licence, included).
+- Sound effects in Red Italic and Electric Blue (`template/assets/sfx/`) are the ones bundled with the HyperFrames `media-use` skill. Meadow UI's and Pop Type's sound kits, music beds and wallpaper are synthesised by their own tools (no samples); their font is Inter (SIL Open Font License, included). Pop Type's 3D emoji are Microsoft's Fluent Emoji (MIT licence, included). Pop Type Talking Head reuses Pop Type's font, emoji and sound kit. Its example B-roll is Pexels stock, re-encoded.

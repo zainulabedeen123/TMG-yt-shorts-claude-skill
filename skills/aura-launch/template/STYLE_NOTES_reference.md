@@ -36,10 +36,10 @@ Calm, warm, unhurried female narrator, ~2.4 words/s, with 0.5–1.0 s of air bet
   - It is used for: giant gradient words ("You", "Now"), the cloud behind white words, the pill, full-frame backgrounds (orange at the top melting to white at the bottom), the glow frame around UI cards, the sphere, the bar chart and the 2 px dot bullet.
   - The colours inside it **flow** slowly (the fill drifts), so it never looks static.
 - **Reeded glass:** over every aura cloud/background there are vertical fluted-glass strips: 5 strips of 248 px across the cloud (each strip shows a horizontally squeezed, slightly offset slice, with a hard seam at each edge). The white text on top is NOT reeded.
-- **Type** (one family throughout): geometric grotesk with a single-storey `a`, single-storey `g`, flat-topped `t`, round `o`, open `4`. Looks like **Sofia Pro / Circular-type** (commercial). Weights: Medium (500) for most words, Semibold (600) for the logo-ish lines, Bold (700) for the counter. Tracking tight (about −0.03 em). Free stand-in: **Outfit** (Google Fonts, OFL), same build (single-storey a/g, geometric o).
+- **Type** (one family throughout): geometric grotesk with a single-storey `a`, single-storey `g`, flat-topped `t`, round `o`, open `4`. Looks like **Sofia Pro / Circular-type** (commercial). Weights: Medium (500) for most words, Semibold (600) for the logo-ish lines, Bold (700) for the counter. Tracking tight (about −0.03 em). Free stand-in: **Urbanist** (Google Fonts, OFL), Semibold with −0.05 em tracking (chosen by the user from a 13-font comparison; Outfit was the first pick and looked too basic).
   - Black text `#1f1c20` (reads as near-black), inactive grey `#aeabaf`, wheel grey `#cccccc`, white `#ffffff` on aura.
   - Sizes (font-size at 1920 wide, measured from cap/ascender heights on full-resolution frames): giant gradient word "You"/"Now" ≈ 850–900 px (fills ~80 % of the width); white words on the cloud 175 px; "A business" title 200 px; "Worth knowing about" 120 px (short lines such as "An idea" ≈ 190 px); feature list 185 px; "Meet" and the logo ≈ 150 px; "Autopilot" ≈ 150 px; wheel item ≈ 115 px (active); "Generating" ≈ 150 px; "Chief Marketing Officer" ≈ 135 px; counter ≈ 420 px Bold; end URL ≈ 115 px (600); city pills ≈ 22 px; tag pills 34 px.
-  - The reference face is wider than Outfit (e.g. "Ads" is 472 px wide at a 131 px cap height), so Outfit is sized by cap height and reads slightly narrower.
+  - The reference face is wider than Urbanist (e.g. "Ads" is 472 px wide at a 131 px cap height), so Urbanist is sized by cap height and reads slightly narrower.
 - **Cards:** radius 28–36 px on photo cards (≈ 10% of the side), no border, a faint soft shadow. Tag pills: light grey `#d4d3d6` with white 34 px text, radius 999.
 - **UI frame:** a white rounded card (radius 44) sitting inside a thicker aura glow frame (radius 64) that bleeds outward with blur.
 - **Toggle:** iOS style, 690 × 330 px off (grey `#b4b4b4`, white knob), shrinking to 240 × 112 green `#8fe88b` beside "Autopilot".
@@ -98,5 +98,5 @@ Calm, warm, unhurried female narrator, ~2.4 words/s, with 0.5–1.0 s of air bet
 - **Mix:** VO clearly on top (vocals ~ −18 LUFS stem), music under it but present (bass is the loudest stem: the subs are big), master −14 LUFS.
 
 ## 8. What to replicate vs replace
-- Replicate: white world, aura gradient map + reeded glass, Outfit-type geometric sans, blur-in/expo-out motion, morph transitions, every beat above, the sound structure (pad intro → drop on the product name → stops under lines → shimmer end).
+- Replicate: white world, aura gradient map + reeded glass, geometric sans (Urbanist), blur-in/expo-out motion, morph transitions, every beat above, the sound structure (pad intro → drop on the product name → stops under lines → shimmer end).
 - Replace (not ours): Holo's logo, mascot, product UI, all photos and ad creatives, the music and SFX, the font (commercial).

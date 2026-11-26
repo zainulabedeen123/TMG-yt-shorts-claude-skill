@@ -7,7 +7,7 @@ A **SaaS / product launch video** driven by a calm voiceover. It is 100% motion 
 
 - **The aura:** a soft gradient made from orange, red-pink, magenta, violet and periwinkle melting into white. It appears as giant gradient words, a cloud behind white text, a pill, full-frame backgrounds, a glow frame around product screens, a sphere and bar charts.
 - **Reeded glass:** vertical fluted strips over every aura cloud and aura background.
-- **Type:** one geometric sans (Outfit), Medium, tight tracking, black `#1f1c20` on white, white on aura. Letters arrive one by one out of a tinted blur.
+- **Type:** one geometric sans (Urbanist), Semibold 600, tracking −0.05 em, black `#1f1c20` on white, white on aura. Letters arrive one by one out of a tinted blur.
 - **Motion:** soft and expensive. Out of blur, `expo.out`, no bounce, no shake, a constant slow push-in. Scenes end by **morphing** into the next thing (word → cloud → pill → dash, "o" → sphere, cards spiral in, zoom-out to a URL bar) more often than by cutting.
 - **Sound:** an airy pad intro; a half-time beat drops on the product name; the beat stops under some lines. Soft air whooshes, ticks while typing, a toggle click, a glass chime on the logo and a shimmer on the stat.
 
@@ -95,6 +95,9 @@ Scene exits (`A.Scene(..., exit=...)`): `fade`, `zoom`, `left`, `shrink`, `colla
 - **Reeded content is duplicated once per strip.** Animate what is inside the glass through a **class**, never an id. An id only reaches the first copy.
 - **Morphing pills belong outside the glass.** Rounded ends inside the strips get cut into slivers.
 - **The aura text filter maps blur depth to colour.** `crisp=True` keeps the letter silhouette (giant words); `crisp=False` lets the glow bleed (bars). Scale `blur` with the font size (about 0.024 × fs).
+- **Letter-spacing in `em` must be declared on the element that has the font-size** (`.t` does it). Declared on `#root` it is computed at 16 px and inherited as under 1 px, so the type silently loses its tight tracking and looks plain.
+- **Headless Chrome draws a variable font at its default weight** unless the axis is set. The engine adds `font-variation-settings: 'wght' N` next to every inline `font-weight` (`_wght()` in aura.py). Keep weights inline, not in new CSS classes without the axis.
+- **Widths are measured without kerning** (`A.tw`), because every letter is its own `.ch` span in the browser. Measuring with kerning made icons and toggles collide with words.
 - **`background-clip: text` must sit on the `.ch` spans, not on the parent.** With transformed inline-block letters, a parent-level clip draws nothing.
 - **Big text sizes are big.** At 1920 wide the reference uses about 175 px for white words on the cloud, 185 px for the feature list, 150 px for "Generating"/"Autopilot"/"Meet", 115 px for the end URL, and 880 px for the giant word. Measure with cap height, not from scaled crops.
 - **Installing analysis packages** (librosa) can upgrade numpy to 2.x and break torch / faster-whisper on this kind of machine. Keep numpy < 2.

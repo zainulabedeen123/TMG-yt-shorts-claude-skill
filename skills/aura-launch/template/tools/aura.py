@@ -34,7 +34,7 @@ def uid(p="e"):
     return f"{p}{_uid[0]}"
 
 
-def setup(out, fmt="long", words=None, dur=None, font="assets/fonts/Outfit.ttf", brand=None):
+def setup(out, fmt="long", words=None, dur=None, font="assets/fonts/Urbanist.ttf", brand=None):
     """Start a build. fmt = long | short | square. brand = dict(name, domain, logo, ...) - see brand.json."""
     global OUT, C, FMT, W, H, DUR, FONT
     OUT = out; C = os.path.join(out, "compositions"); os.makedirs(C, exist_ok=True)
@@ -62,10 +62,10 @@ def u(): return min(W, H) / 1080.0          # 1.0 in every format (the short sid
 
 # ============================================================== text measuring (same font file as the render)
 _fc = {}
-LS = -0.03       # letter-spacing (em) of every display line; measuring uses the same value
+LS = -0.05       # letter-spacing (em) of every display line; measuring uses the same value
 
 
-def font(size, weight=500):
+def font(size, weight=600):
     k = (int(size), weight)
     if k not in _fc:
         f = ImageFont.truetype(FONT, int(size))
@@ -75,11 +75,13 @@ def font(size, weight=500):
     return _fc[k]
 
 
-def tw(s, size, weight=500, ls=LS):
-    return font(size, weight).getlength(s) + ls * size * len(s)
+def tw(s, size, weight=600, ls=LS):
+    """Width of a line as the browser draws it: letters are separate .ch spans, so no kerning between them."""
+    f = font(size, weight)
+    return sum(f.getlength(c) for c in s) + ls * size * len(s)
 
 
-def fit(s, size, maxw, weight=500):
+def fit(s, size, maxw, weight=600):
     """Largest font size <= size at which `s` fits in maxw px."""
     w = tw(s, size, weight)
     return int(size if w <= maxw else size * maxw / w)
@@ -108,14 +110,14 @@ def wi(i, lead=0.06):
 
 # ============================================================== shared CSS + JS
 CSS = r'''
-    @font-face { font-family: "OutfitV"; src: url("assets/fonts/Outfit.ttf") format("truetype"); font-weight: 100 900; }
-    #root { position: absolute; inset: 0; overflow: hidden; font-family: "OutfitV", sans-serif; -webkit-font-smoothing: antialiased; color: #1f1c20; letter-spacing: -0.03em; }
+    @font-face { font-family: "UrbanistV"; src: url("assets/fonts/Urbanist.ttf") format("truetype"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "UrbanistV", sans-serif; -webkit-font-smoothing: antialiased; color: #1f1c20; letter-spacing: -0.05em; }
     #wrap { position: absolute; inset: 0; }
     .bg { position: absolute; inset: -80px; background: #fdfdfd; }
     #cam { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
     .abs { position: absolute; }
     .ctr { position: absolute; transform: translate(-50%, -50%); }
-    .t { position: absolute; white-space: nowrap; line-height: 1; }
+    .t { position: absolute; white-space: nowrap; line-height: 1; letter-spacing: -0.05em; }   /* em must be set where the font-size is */
     .ch { display: inline-block; white-space: pre; }
     .flow .ch { color: transparent; background: radial-gradient(70% 70% at var(--fx,40%) 60%, #fff 0%, rgba(255,255,255,0.6) 100%); -webkit-background-clip: text; background-clip: text; }
     .aura-fill { position: absolute; inset: 0; }
@@ -123,7 +125,7 @@ CSS = r'''
     .copy { position: absolute; top: 0; }
     .card { position: absolute; overflow: hidden; background: #f2f2f4; box-shadow: 0 18px 40px rgba(40, 20, 60, 0.10); }
     .card > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tag { position: absolute; white-space: nowrap; background: #d4d3d6; color: #fff; border-radius: 999px; font-weight: 500; line-height: 1; }
+    .tag { position: absolute; white-space: nowrap; background: #d4d3d6; color: #fff; border-radius: 999px; font-weight: 600; font-variation-settings: 'wght' 600; letter-spacing: -0.03em; line-height: 1; }
     .emo img, .ico img { width: 100%; height: 100%; display: block; object-fit: contain; }
     .dot { position: absolute; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #f58a3a 0%, #ee4273 35%, #a963d1 70%, #7f82ea 100%); filter: blur(1.5px); }
     canvas.fx { position: absolute; left: 0; top: 0; pointer-events: none; }
@@ -258,7 +260,7 @@ class Scene:
         elif x == "collapse":
             ee.append(f'tl.to("#cam", {{ scale: 0.05, rotation: 140, opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power3.in" }}, {dur - 0.45});')
             sfx("swoosh", self.t1 - 0.45, 0.4)
-        body = "\n".join(self.html)
+        body = _wght("\n".join(self.html))
         doc = f'''<template>
   <style>{CSS}{"".join(self.css)}
   </style>
@@ -289,13 +291,20 @@ class Scene:
         open(os.path.join(C, p + ".html"), "w", encoding="utf-8").write(doc)
 
 
+def _wght(h):
+    """Headless Chrome draws the variable font at its default weight unless the axis is set, so every inline
+    font-weight also gets a matching font-variation-settings."""
+    import re
+    return re.sub(r"font-weight:\s*(\d+)(;?)", lambda m: f"font-weight:{m.group(1)};font-variation-settings:'wght' {m.group(1)}{m.group(2)}", h)
+
+
 # ============================================================== building blocks
 def chars(text):
     """Text split into .ch spans (for letters()/typ())."""
     return "".join(f'<span class="ch">{esc(c)}</span>' for c in text)
 
 
-def text(s, txt, x, y, fs, weight=500, col=INK, anchor="c", split=True, id=None, extra=""):
+def text(s, txt, x, y, fs, weight=600, col=INK, anchor="c", split=True, id=None, extra=""):
     """A line of text. (x, y) = centre (anchor c), left-middle (l) or right-middle (r). Returns its id."""
     e = id or uid(s.name + "-t")
     tr = {"c": "translate(-50%,-50%)", "l": "translate(0,-50%)", "r": "translate(-100%,-50%)"}[anchor]
@@ -352,7 +361,7 @@ def logo_html(size=90):
             f'background:#1f1c20;position:relative;vertical-align:-{int(size * 0.08)}px;overflow:hidden">'
             f'<span style="position:absolute;left:22%;top:22%;width:56%;height:56%;border-radius:50%;'
             f'background:radial-gradient(circle at 35% 35%, #f58a3a 0%, #ee4273 40%, #a963d1 75%, #7f82ea 100%)"></span></span>')
-    return f'<span style="font-size:{size}px;font-weight:600;letter-spacing:-0.04em;color:#1f1c20;white-space:nowrap">{mark}{esc(name)}</span>'
+    return f'<span style="font-size:{size}px;font-weight:650;letter-spacing:-0.05em;color:#1f1c20;white-space:nowrap">{mark}{esc(name)}</span>'
 
 
 # ============================================================== placeholder creatives (until real ones are dropped in)

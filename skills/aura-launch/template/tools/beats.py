@@ -18,11 +18,11 @@ def hero_cloud(s, word, t_word, line1, t_line1, line2=None, t_line2=None, t_gone
     cx, cy = _c(); U = A.u()
     t_gone = t_gone or s.t1 - 0.05
     # ---- giant word
-    fs = A.fit(word, int(880 * U), A.W * (0.8 if not A.tall() else 0.9), 500)
+    fs = A.fit(word, int(880 * U), A.W * (0.8 if not A.tall() else 0.9), 600)
     af = s.aura_filter(blur=max(5, fs * 0.017), lo=0.3, crisp=True)
     gw = uid(s.name + "-gw")
     s.add(f'<div id="{gw}" class="ctr" style="left:{cx}px;top:{cy - fs * 0.04:.0f}px;filter:url(#{af})">'
-          f'<div class="t flow" style="position:relative;font-size:{fs}px;font-weight:500;letter-spacing:-0.035em;">{chars(word)}</div></div>')
+          f'<div class="t flow" style="position:relative;font-size:{fs}px;font-weight:600;letter-spacing:-0.045em;">{chars(word)}</div></div>')
     s.j(f'tl.fromTo("#{gw} .flow", {{ "--fx": "20%" }}, {{ "--fx": "80%", duration: {s.dur:.2f}, ease: "sine.inOut", immediateRender: true }}, 0);')
     s.j(f'tl.fromTo("#{gw} .ch", {{ clipPath: "inset(100% -10% -10% -10%)", y: {fs * 0.18:.0f}, opacity: 0 }}, '
         f'{{ clipPath: "inset(-15% -10% -10% -10%)", y: 0, opacity: 1, duration: 0.5, ease: "expo.out", stagger: 0.05, immediateRender: true }}, T({t_word}));')
@@ -41,8 +41,8 @@ def hero_cloud(s, word, t_word, line1, t_line1, line2=None, t_line2=None, t_gone
     gid = A.reeded(s, inner, cx - bw / 2, cy - bh / 2, bw, bh, n=n, squeeze=0.86, extra=f"transform-origin:50% 50%")
     s.add(pill)
     lfs = int(176 * U) if not A.tall() else int(130 * U)
-    t1 = text(s, line1, cx, cy, A.fit(line1, lfs, bw * 0.8), 500, "#fff")
-    t2 = text(s, line2, cx, cy, A.fit(line2, lfs, pw * 0.86), 500, "#fff") if line2 else None
+    t1 = text(s, line1, cx, cy, A.fit(line1, lfs, bw * 0.8), 600, "#fff")
+    t2 = text(s, line2, cx, cy, A.fit(line2, lfs, pw * 0.86), 600, "#fff") if line2 else None
     s.add('</div>')
     s.j(f'tl.fromTo("#{gid}", {{ opacity: 0, scale: 1.35, filter: "blur(30px)" }}, {{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out", immediateRender: true }}, T({t_line1 - 0.22}));')
     s.j(f'tl.fromTo(".{cl}", {{ "--ax": "42%", "--ay": "58%" }}, {{ "--ax": "60%", "--ay": "46%", duration: {max(0.5, s.t1 - t_line1):.2f}, ease: "sine.inOut", immediateRender: true }}, T({t_line1}));')
@@ -95,8 +95,8 @@ def hero_device(s, title, t_title, icons=("speech_balloon", "envelope", "star-st
           f'{phone_html(pw, ph, A.img_or("assets/img/screens/phone.png", ui_mock(screen, pw, ph)))}</div>')
     s.j(f'tl.fromTo("#{ph_id}", {{ y: {A.H * 0.5:.0f}, rotation: 6, opacity: 0 }}, {{ y: 0, rotation: -4, opacity: 1, duration: 0.9, ease: "expo.out", immediateRender: true }}, T({t0 + 0.25}));')
     # title
-    tfs = A.fit(title, int(200 * U), A.W * 0.8, 500)
-    tid = text(s, title, cx, A.H * (0.17 if not A.tall() else 0.17), tfs, 500, "#fff")
+    tfs = A.fit(title, int(200 * U), A.W * 0.8, 600)
+    tid = text(s, title, cx, A.H * (0.17 if not A.tall() else 0.17), tfs, 600, "#fff")
     s.j(f'letters("#{tid}", {t_title}, {{ tint: "#ffe0ee", col: "#ffffff", st: 0.045 }});')
     # glass tiles around the phone
     rnd = random.Random(3); ids = []
@@ -147,8 +147,8 @@ def card_ring(s, lines, tags=("Online Store", "Podcast", "Agency", "Coffee Shop"
         s.j(f'drift("#{e}", {s.t0}, {s.t1}, {{ x: {-math.sin(a) * 40:.0f}, y: {math.cos(a) * 30:.0f} }});')
     prev = None
     for k, (ln, t) in enumerate(lines):
-        fs = A.fit(ln, int(190 * U), (A.W * 0.53 if not A.tall() else A.W * 0.8), 500)
-        e = text(s, ln, cx, cy, fs, 500, A.INK)
+        fs = A.fit(ln, int(190 * U), (A.W * 0.53 if not A.tall() else A.W * 0.8), 600)
+        e = text(s, ln, cx, cy, fs, 600, A.INK)
         if prev: s.j(f'bout("#{prev}", {t - 0.12}, {{ d: 0.2, b: 10 }});')
         s.j(f'letters("#{e}", {t}, {{ tint: "#e93f9b", col: "{A.INK}", st: 0.035 }});')
         prev = e
@@ -158,18 +158,18 @@ def card_ring(s, lines, tags=("Online Store", "Podcast", "Agency", "Coffee Shop"
 # ============================================================== 6-7  giant word whose "o" becomes the aura sphere, cities orbit
 def hero_globe(s, word, t_word, t_globe, cities=("New York", "London", "Paris", "Berlin", "Tokyo", "Sydney", "Toronto", "Dubai", "São Paulo", "Madrid", "Seoul", "Lagos")):
     cx, cy = _c(); U = A.u()
-    fs = A.fit(word, int(880 * U), A.W * 0.84, 500)
+    fs = A.fit(word, int(880 * U), A.W * 0.84, 600)
     af = s.aura_filter(blur=max(5, fs * 0.017), lo=0.3, crisp=True)
     gw = uid(s.name + "-gw")
     s.add(f'<div id="{gw}" class="ctr" style="left:{cx}px;top:{cy - fs * 0.04:.0f}px;filter:url(#{af})">'
-          f'<div class="t flow" style="position:relative;font-size:{fs}px;font-weight:500;letter-spacing:-0.035em;">{chars(word)}</div></div>')
+          f'<div class="t flow" style="position:relative;font-size:{fs}px;font-weight:600;letter-spacing:-0.045em;">{chars(word)}</div></div>')
     s.j(f'tl.fromTo("#{gw} .flow", {{ "--fx": "20%" }}, {{ "--fx": "80%", duration: {s.dur:.2f}, ease: "sine.inOut", immediateRender: true }}, 0);')
     s.j(f'tl.fromTo("#{gw} .ch", {{ opacity: 0, x: -60, filter: "blur(24px)" }}, {{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out", stagger: 0.09, immediateRender: true }}, T({t_word}));')
     A.sfx("whoosh_up", t_word - 0.15, 0.4)
     # the letter that becomes the sphere: first o (else the middle letter)
     k = word.lower().find("o"); k = k if k >= 0 else len(word) // 2
-    full = A.tw(word, fs, 500, -0.035)
-    ox = cx - full / 2 + A.tw(word[:k], fs, 500, -0.035) + A.tw(word[k], fs, 500, -0.035) / 2
+    full = A.tw(word, fs, 600, -0.045)
+    ox = cx - full / 2 + A.tw(word[:k], fs, 600, -0.045) + A.tw(word[k], fs, 600, -0.045) / 2
     oy = cy + fs * 0.12
     for i in range(len(word)):
         if i == k: s.j(f'tl.to("#{gw} .ch:nth-child({i + 1})", {{ opacity: 0, duration: 0.25 }}, T({t_globe}));')
@@ -341,10 +341,10 @@ def autopilot(s, label, t_on, n=20):
           f'<div id="{kn}" style="position:absolute;left:{int(TH * 0.12)}px;top:{int(TH * 0.12)}px;width:{int(TH * 0.76)}px;height:{int(TH * 0.76)}px;border-radius:50%;background:#fff;'
           f'box-shadow:0 3px 8px rgba(0,0,0,0.12)"></div></div>')
     s.j(f'bin("#{tg}", {s.t0}, {{ s: 0.9, d: 0.5 }});')
-    lfs = A.fit(label, int(150 * U), A.W * 0.6, 500)
+    lfs = A.fit(label, int(150 * U), A.W * 0.6, 600)
     lw = A.tw(label, lfs); sTW = TW * 0.35; gap = lfs * 0.25
     lx = cx - (lw + gap + sTW) / 2
-    lid = text(s, label, lx, cy, lfs, 500, A.INK, anchor="l", extra="z-index:3")
+    lid = text(s, label, lx, cy, lfs, 600, A.INK, anchor="l", extra="z-index:3")
     s.j(f'letters("#{lid}", {t_on + 0.05}, {{ tint: "#e93f9b", col: "{A.INK}", st: 0.04 }});')
     tx = lx + lw + gap + sTW / 2
     s.j(f'tl.to("#{kn}", {{ x: {TW - TH:.0f}, duration: 0.28, ease: "power3.inOut" }}, T({t_on - 0.12}));')
@@ -411,13 +411,13 @@ def day_night(s, lines, t_night=None):
     s.add(f'<div id="{scr}" class="abs" style="left:{mx:.0f}px;top:{my:.0f}px;width:{mw:.0f}px;height:{mh:.0f}px;background:#fff;box-shadow:0 0 40px rgba(255,255,255,0.0)"></div>')
     prev = None
     for k, (ln, t) in enumerate(lines):
-        fs = A.fit(ln, int(mh * 0.17), mw * 0.6, 500)
+        fs = A.fit(ln, int(mh * 0.17), mw * 0.6, 600)
         icon = "sun" if k == 0 else "moon"
         e = uid(s.name + "-ln")
         glyph = ('<svg viewBox="0 0 20 20" width="{0}" height="{0}"><circle cx="10" cy="10" r="4.5" fill="#ffd84d"/>'
                  + "".join(f'<line x1="10" y1="1.5" x2="10" y2="4" stroke="#ffd84d" stroke-width="1.6" stroke-linecap="round" transform="rotate({a} 10 10)"/>' for a in range(0, 360, 45))
                  + '</svg>') if icon == "sun" else '<svg viewBox="0 0 20 20" width="{0}" height="{0}"><path d="M13 3a7 7 0 1 0 4 12 6 6 0 1 1-4-12z" fill="#c9d3fa"/></svg>'
-        s.add(f'<div id="{e}" class="t" style="left:{mx + mw / 2:.0f}px;top:{my + mh / 2:.0f}px;transform:translate(-50%,-50%);font-size:{fs}px;font-weight:500;color:{A.INK}">'
+        s.add(f'<div id="{e}" class="t" style="left:{mx + mw / 2:.0f}px;top:{my + mh / 2:.0f}px;transform:translate(-50%,-50%);font-size:{fs}px;font-weight:600;color:{A.INK}">'
               f'{chars(ln)}<span class="ch" style="margin-left:{fs * 0.2:.0f}px;vertical-align:{fs * 0.25:.0f}px">{glyph.format(int(fs * 0.5))}</span></div>')
         if prev: s.j(f'bout("#{prev}", {t - 0.1}, {{ d: 0.18, b: 8 }});')
         s.j(f'letters("#{e}", {t}, {{ tint: "#ffd84d", col: "{A.INK}", st: 0.045 }});')
@@ -439,7 +439,7 @@ def wheel(s, items, steps, x=None, start=2):
     gap = fs * 1.42; R = gap * 3.2; ids = []
     for i, it in enumerate(items):
         e = uid(s.name + "-wh"); ids.append(e)
-        s.add(f'<div id="{e}" class="t" style="left:{x + fs * 0.62:.0f}px;top:{cy}px;font-size:{fs}px;font-weight:500;color:{A.GREY2};transform-origin:0 50%">{esc(it)}</div>')
+        s.add(f'<div id="{e}" class="t" style="left:{x + fs * 0.62:.0f}px;top:{cy}px;font-size:{fs}px;font-weight:600;color:{A.GREY2};transform-origin:0 50%">{esc(it)}</div>')
     ds = int(fs * 0.42)
     s.add(f'<div class="dot" style="left:{x - ds / 2:.0f}px;top:{cy - ds / 2:.0f}px;width:{ds}px;height:{ds}px"></div>')
     s.j(f'''(function () {{ const ids = {json.dumps(ids)}, o = {{ p: {start} }};
@@ -479,9 +479,9 @@ def grid_build(s, t_three, t_grid):
 # ============================================================== 16  "Generating" + flipping thumbnail
 def generating(s, word, t, flips):
     cx, cy = _c(); U = A.u()
-    fs = A.fit(word, int(150 * U), A.W * 0.62, 500)
+    fs = A.fit(word, int(150 * U), A.W * 0.62, 600)
     th = int(fs * 0.95); w = A.tw(word, fs) + fs * 0.22 + th
-    e = text(s, word, cx - w / 2, cy, fs, 500, A.INK, anchor="l")
+    e = text(s, word, cx - w / 2, cy, fs, 600, A.INK, anchor="l")
     s.j(f'letters("#{e}", {t}, {{ tint: "#e93f9b", col: "{A.INK}", st: 0.035 }});')
     x = cx - w / 2 + A.tw(word, fs) + fs * 0.22
     for k, tf in enumerate([t + 0.25] + list(flips)):
@@ -533,7 +533,7 @@ def desk_phone(s, title="Tasks", rows=None):
     pw = int((300 if not A.tall() else 420) * U); ph = int(pw * 2.05)
     rows_html = "".join(f'<div style="display:flex;align-items:center;gap:{8 * U:.0f}px;margin:{9 * U:.0f}px 0;font-size:{pw * 0.045:.1f}px;color:#333">'
                         f'<span style="width:{pw * 0.04:.0f}px;height:{pw * 0.04:.0f}px;border-radius:50%;background:{["#ee4273", "#f2a33a", "#7f82ea", "#22a559"][j % 4]}"></span>{esc(r)}</div>' for j, r in enumerate(rows))
-    screen = (f'<div style="padding:{pw * 0.16:.0f}px {pw * 0.08:.0f}px;font-family:OutfitV">'
+    screen = (f'<div style="padding:{pw * 0.16:.0f}px {pw * 0.08:.0f}px;font-family:UrbanistV">'
               f'<div style="font-size:{pw * 0.075:.1f}px;font-weight:600;color:#111">{esc(A.brand("name", "Product"))} {esc(title)}</div>'
               f'<div style="font-size:{pw * 0.04:.1f}px;color:#999;margin:4px 0 10px">Done for you this week</div>{rows_html}</div>')
     e = uid(s.name + "-ph")
@@ -562,7 +562,7 @@ def title_icons(s, words, fs=None):
     for i, (kind, v, t, wd) in enumerate(items):
         e = uid(s.name + "-ti")
         if kind == "w":
-            s.add(f'<div id="{e}" class="t" style="left:0;top:{cy - fs * 0.5:.0f}px;font-size:{fs}px;font-weight:500;color:{A.INK}">{chars(v)}</div>')
+            s.add(f'<div id="{e}" class="t" style="left:0;top:{cy - fs * 0.5:.0f}px;font-size:{fs}px;font-weight:600;color:{A.INK}">{chars(v)}</div>')
             s.j(f'letters("#{e}", {t}, {{ tint: "#e93f9b", col: "{A.INK}", st: 0.04 }});')
         else:
             s.add(f'<div id="{e}" class="abs" style="left:0;top:{cy - wd / 2:.0f}px;width:{wd:.0f}px;height:{wd:.0f}px">{A.emoji(v, int(wd))}</div>')

@@ -23,7 +23,7 @@ Everything this style needs is in this skill's folder (the folder this SKILL.md 
   - `prep.py`: voice → words.json + sound kit.
   - `sfx_make.py`, `music.py`, `finish.py`.
 - `template/brand.json`: the product name, domain and logo path.
-- `template/assets/`: the Outfit font (OFL), 82 Fluent 3D emoji (MIT), and folders for the user's screenshots, creatives and photos.
+- `template/assets/`: the Urbanist font (OFL), 82 Fluent 3D emoji (MIT), and folders for the user's screenshots, creatives and photos.
 - `preview/`: the finished worked example (`preview.mp4` 16:9, `preview_short.mp4` 9:16) and contact sheets. Look at them before planning.
 - `example/`: the worked example's voice, word timings and brand file, plus the exact commands that rebuild it (`example/README.md`).
 - `scripts/`: `check_setup.py` (is this computer ready?) and `new_project.py` (start a project).

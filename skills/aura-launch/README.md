@@ -11,7 +11,7 @@ A voiceover-driven, 100% motion-graphics style for **SaaS and product launch vid
 One build script makes **16:9** (website hero, YouTube, X, LinkedIn, Product Hunt) and **9:16** (Reels / Shorts / TikTok).
 
 **Type**
-- One geometric sans (Outfit), Medium, big and tight.
+- One geometric sans (Urbanist), Semibold, big and tightly tracked (−0.05 em).
 - Black on white, white on the aura. Letters type in one by one out of a tinted blur.
 - Giant gradient words with crisp edges and colour flowing inside.
 
@@ -55,7 +55,7 @@ Then ask: *"Make this in the aura launch style"*. Add *"9:16"* for vertical.
 
 ## Where it came from
 It was copied from a third-party SaaS launch ad on Instagram (Holo, "we'll show you what your ads could look like"), analysed frame by frame in `template/STYLE_NOTES_reference.md`. The ad itself and its frames are not in this repo.
-- **Font:** the reference uses a commercial geometric sans (Sofia Pro / Circular type). This skill uses **Outfit** (SIL Open Font License, included), the closest free match. Outfit is a little narrower.
+- **Font:** the reference uses a commercial geometric sans (Sofia Pro / Circular type). This skill uses **Urbanist** (SIL Open Font License, included), set Semibold with tight tracking: the closest free match, picked from a side-by-side test of 13 free fonts. It is a little narrower than the reference.
 - **Brand:** Holo's logo, mascot, product UI, photos and ad creatives are not used. They are replaced by swappable slots with drawn placeholders: a generic logo mark, HTML product screens, pastel emoji creative cards, a drawn desk and a drawn phone-on-desk.
 - **Emoji:** Microsoft's Fluent 3D emoji (MIT licence, included) for the glass tiles, icons and placeholder creatives.
 - **Music and sound effects** are synthesised by the skill's own tools (numpy, no samples). They match the reference's structure: G minor, 86 BPM, pad intro, a half-time beat dropping on the product name, stops and a breakdown, and a shimmer at the end.

@@ -11,6 +11,7 @@ Claude Code skills that turn **footage + a script** into a finished vertical Sho
 | **[Meadow UI](skills/meadow-ui/)** | `meadow-ui` | [![Meadow UI](skills/meadow-ui/preview/poster.jpg)](skills/meadow-ui/preview/preview.mp4) | Voiceover-driven explainers, tutorials and AI-tool stories, **Shorts (9:16) and long-form YouTube (16:9)**. 100% motion graphics: macOS/iOS windows, Dock, cursor clicks with halftone ripples, real screenshots in browser windows, frosted tiles, 3D layers, word-by-word captions on a sky-and-meadow wallpaper. [Watch 9:16](skills/meadow-ui/preview/preview.mp4) · [Watch 16:9](skills/meadow-ui/preview/preview_long.mp4) |
 | **[Pop Type](skills/pop-type/)** | `pop-type` | [![Pop Type](skills/pop-type/preview/poster.jpg)](skills/pop-type/preview/preview.mp4) | Voiceover-only intros, stories and explainers as **Reels/Shorts (9:16), square posts (1:1) or long-form YouTube (16:9)**. Kinetic words that pop in crooked and snap straight, one world per sentence (white, sky, amber spotlight, navy, black), 3D emoji, an app-icon orbit, a $ stepper, a glowing-caret typewriter, an AI composer, iMessage bubbles, an app carousel, motion-blur whips and a glowing end card. [Watch 9:16](skills/pop-type/preview/preview.mp4) · [1:1](skills/pop-type/preview/preview_square.mp4) · [16:9](skills/pop-type/preview/preview_long.mp4) |
 | **[Pop Type Talking Head](skills/pop-type-talking-head/)** | `pop-type-talking-head` | [![Pop Type Talking Head](skills/pop-type-talking-head/preview/poster.jpg)](skills/pop-type-talking-head/preview/preview.mp4) | Talking-head footage turned into a Reel/Short **(9:16)** with Pop Type graphics around your real face. The face morphs between a framed card on a blurred background, a split card under interface beats, and a glowing circle under B-roll cards. It adds B-roll of the places and people you mention, an Instagram POV text box and kinetic words over the chest. It also handles the cut from the raw recording (best takes spliced, one clean cut per change) and a natural voice chain with the music well under the voice. [Watch the example](skills/pop-type-talking-head/preview/preview.mp4) |
+| **[Aura Launch](skills/aura-launch/)** | `aura-launch` | [![Aura Launch](skills/aura-launch/preview/poster.jpg)](skills/aura-launch/preview/preview.mp4) | **SaaS and product launch videos** from a voiceover, **16:9 (website, YouTube, X, Product Hunt) or 9:16 (Reels/Shorts)**. A clean white world with one signature aura gradient (orange, pink, violet, periwinkle) seen through reeded glass. Giant gradient words collapse into a cloud and a pill, letters type in one by one, and the logo is revealed on a beat drop. It also has a typing pill that zooms out to a URL bar, a feature list beside a glowing product card, an Autopilot toggle with a wall of creatives, a day/night monitor, a wheel of tasks, a rolling counter over aura bars and a self-typing URL. Your logo, screenshots and creatives drop into ready slots. [Watch 16:9](skills/aura-launch/preview/preview.mp4) · [9:16](skills/aura-launch/preview/preview_short.mp4) |
 
 More styles will be added here, one row each.
 
@@ -20,7 +21,7 @@ You need access to this repository, and [Claude Code](https://claude.com/claude-
 
 **Easiest:** open Claude Code and say:
 
-> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue, meadow UI, pop type and pop type talking head styles.
+> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue, meadow UI, pop type, pop type talking head and aura launch styles.
 
 **By hand, Windows (PowerShell):**
 
@@ -68,6 +69,10 @@ Pop Type is voiceover-only too:
 
 > Make this in the pop type style, 9:16 (or: square, or 16:9 long form). Voiceover: `C:\Videos\ep12\vo.wav`. Script: ... Handle: @TheMetaverseGuy
 
+Aura Launch makes SaaS / product launch videos from a voiceover (or Claude can write the script). Give it your product's name, domain and logo, plus any screenshots or creatives:
+
+> Make a launch video in the aura launch style, 16:9 (or: 9:16). Voiceover: `C:\Videos\launch\vo.wav`. Script: ... Product: Brightdesk, brightdesk.app, logo `C:\Brand\logo.svg`. Screenshots: `C:\Brand\screens\`
+
 Add real thumbnails, clips, logos or badges if you have them. Each style's page says exactly what footage it expects.
 
 To confirm a new computer is set up correctly, ask Claude to **"rebuild the red italic worked example"** (or the electric blue one) and compare the result with the preview.
@@ -104,4 +109,4 @@ Rules that keep a style shareable:
 ## Notes
 
 - This repository is private: it contains Zain's footage and channel material in the worked examples.
-- Sound effects in Red Italic and Electric Blue (`template/assets/sfx/`) are the ones bundled with the HyperFrames `media-use` skill. Meadow UI's and Pop Type's sound kits, music beds and wallpaper are synthesised by their own tools (no samples); their font is Inter (SIL Open Font License, included). Pop Type's 3D emoji are Microsoft's Fluent Emoji (MIT licence, included). Pop Type Talking Head reuses Pop Type's font, emoji and sound kit. Its example B-roll is Pexels stock, re-encoded.
+- Sound effects in Red Italic and Electric Blue (`template/assets/sfx/`) are the ones bundled with the HyperFrames `media-use` skill. Meadow UI's and Pop Type's sound kits, music beds and wallpaper are synthesised by their own tools (no samples); their font is Inter (SIL Open Font License, included). Pop Type's 3D emoji are Microsoft's Fluent Emoji (MIT licence, included). Pop Type Talking Head reuses Pop Type's font, emoji and sound kit. Its example B-roll is Pexels stock, re-encoded. Aura Launch's sound kit and music bed are synthesised by its own tools; its font is Outfit (SIL Open Font License, included); it reuses the Fluent emoji; its example voice is a synthetic placeholder (Fish Audio).

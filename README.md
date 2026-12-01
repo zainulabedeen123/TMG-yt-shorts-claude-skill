@@ -15,13 +15,19 @@ Claude Code skills that turn **footage + a script** into a finished vertical Sho
 
 More styles will be added here, one row each.
 
+## Workflows
+
+| Workflow | Skill name | What it does |
+|---|---|---|
+| **[Teach My Style](skills/teach-my-style/)** | `teach-my-style` | Teach Claude **your own** editing style from your past videos or screenshots, then edit any new talking-head video the same way, in Remotion (default) or HyperFrames. Six stages, each with an approval checkpoint: setup and word-level transcript, rough cut from an approved cut list plus a written style guide, three test stills, a 5–10 s animation sample, a scene-by-scene storyboard, and the final edit with review rounds, sound design and export. It ends by saving your style as a new skill, so the next video only needs the footage. |
+
 ## Install (once per computer)
 
 You need access to this repository, and [Claude Code](https://claude.com/claude-code) installed.
 
 **Easiest:** open Claude Code and say:
 
-> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue, meadow UI, pop type, pop type talking head and aura launch styles.
+> Clone https://github.com/zainulabedeen123/TMG-yt-shorts-claude-skill and run its install script, then check my setup for the red italic, electric blue, meadow UI, pop type, pop type talking head and aura launch styles, and the teach-my-style workflow.
 
 **By hand, Windows (PowerShell):**
 
@@ -72,6 +78,10 @@ Pop Type is voiceover-only too:
 Aura Launch makes SaaS / product launch videos from a voiceover (or Claude can write the script). Give it your product's name, domain and logo, plus any screenshots or creatives:
 
 > Make a launch video in the aura launch style, 16:9 (or: 9:16). Voiceover: `C:\Videos\launch\vo.wav`. Script: ... Product: Brightdesk, brightdesk.app, logo `C:\Brand\logo.svg`. Screenshots: `C:\Brand\screens\`
+
+Teach My Style learns a new style from your references instead of using a fixed one:
+
+> Teach Claude my style. New project in `C:\Videos\ep12`. Footage: `C:\Videos\ep12\raw.mp4`. References: my last three Shorts in `C:\Videos\refs\`.
 
 Add real thumbnails, clips, logos or badges if you have them. Each style's page says exactly what footage it expects.
 

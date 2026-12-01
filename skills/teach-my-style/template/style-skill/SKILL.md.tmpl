@@ -1,0 +1,22 @@
+---
+name: {{SKILL_NAME}}
+description: Edit a talking-head video in {{CREATOR}}'s "{{STYLE_TITLE}}" style, learned with the teach-my-style workflow. {{ONE_LINE_LOOK}}. Use it when the user says "{{SKILL_NAME}}", "edit this in my style", "the {{STYLE_TITLE}} style", or drops new footage and asks for an edit like the earlier ones.
+---
+
+# {{STYLE_TITLE}}
+
+The style is already decided and approved. Do not re-run the style test or animation test unless the user asks to change the style.
+
+## What's in the folder
+- `STYLE_GUIDE.md`: the approved look and motion. Follow it exactly.
+- `SCENE_RULES.md`: when the speaker is on screen and when graphics take over, plus the creator's standing instructions.
+- `components/`: reusable pieces from the approved build (captions, transitions, diagram templates), if any.
+- `sample.md`: what the locked animation sample did (timings, easings), as the reference for motion.
+
+## Workflow for a new video
+Uses the `teach-my-style` skill's scripts and checklists (its folder is next to this one).
+1. Make the project with `teach-my-style/scripts/new_project.py`, then copy this folder's `STYLE_GUIDE.md` over the blank one.
+2. Stage 1 setup and transcript.
+3. Stage 2a cut list → user approves → rough cut.
+4. Stage 5 scene plan using `SCENE_RULES.md` → user approves.
+5. Stage 6 build → review copy → notes → sound → final checks → export.

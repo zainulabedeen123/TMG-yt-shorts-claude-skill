@@ -11,7 +11,16 @@ Everything this style needs is in this skill's folder (the folder this SKILL.md 
 - `template/EDITING_GUIDELINES.md`: **the rulebook. Read it first, every time.** It covers captions, scenes, worlds, transitions, the SFX map, the mix and the look checks.
 - `template/STYLE_NOTES_reference.md`: the measured reference: a beat-by-beat table, colours, motion timings and the sound analysis. Read it before planning a first video.
 
-The engine, worked example and preview are added after the first video is built in this style (see "Status" below).
+- `template/tools/`: **the engine** (no Node needed: Python + Playwright driving the installed Google Chrome, piped to ffmpeg).
+  - `lime.js` + `lime.css` + `index.html`: a deterministic, frame-exact motion engine. Every visual is a function of time; `L.seek(t)` draws frame t. It gives you animated nodes (`A`, `fly`, `pop`, `smash`), scenes in the `green` / `crimson` / `th` (talking head) worlds, talking-head frame sequences with jump-cut framing, transitions (`rack`, `pull`, `flash`, `blocks`, `drain`), the two-font captions and an icon set.
+  - `assemble.py`: builds the voice track and timeline from talking-head clips + voiceover units (pause squeeze, −16 LUFS per segment).
+  - `build_captions.py`: phrases file (`[Keyword]`, `~skip`, `+shown-not-said`) + word-timed transcript → `captions.js`.
+  - `render.py`: stills (`--stills 2.2,7.8 --outdir stills`) or the full render.
+  - `audio.py`: synthesised high-energy bed (G minor, 126 BPM, sidechained) + the SFX map from the caption keyword times and scene events, mixed and mastered to −14 LUFS; writes voice / music / sfx stems.
+  - `vibezcut_project.py` (+ `vc_mcp.py`): builds a VibezCut `.fcproj` with the graphics on V1, Voice / Music / SFX on A1–A3 and section markers.
+- `template/assets/fonts/`: Inter and Instrument Serif Italic, with their OFL licences.
+- `example/`: the first build ("Your bank account could be emptied overnight", 55 s): `bank.js` (every scene), `phrases.txt`, `units.json` and a README with the real sources it cites.
+- `preview/`: poster, strip, GIF, the full preview MP4 and a contact sheet.
 
 The person asking is often an editor, not a developer: run every command for them, keep replies short, and never ask them to use a terminal.
 
@@ -23,7 +32,8 @@ The person asking is often an editor, not a developer: run every command for the
 2. **Transcribe and cut.** Use word-level timings. Splice the best take of each line and remove retakes and fillers. Leave no gap over 0.35 s. Re-transcribe the cut so every word has an exact onset.
 3. **Plan, and show the user the beat table before building.** Following `EDITING_GUIDELINES.md` §3, split the script into phrases and pick each phrase's keyword (the stressed word). Mark each phrase STUDIO or WORLD, and pick green or crimson for each world. Write the beat table: time, voice, lead-in / **KEYWORD** / trailing, scene, framing, what the UI does, which number moves, SFX.
 4. **Build.**
-   - Use HyperFrames (load `/hyperframes`) or Remotion. Fonts: Instrument Serif Italic + Inter Black (both OFL).
+   - Use the engine in `template/tools/`: copy `index.html`, `lime.js`, `lime.css` into a project `engine/` folder, link `fonts/`, talking-head `frames/` (JPG sequences at 30 fps, 1080×1920) and `src/` (source screenshots) beside them, and write one scene file like `example/bank.js`. HyperFrames or Remotion also work if Node is available. Fonts: Instrument Serif Italic + Inter Black (both OFL).
+   - When the story cites news, show the **real source**: a screenshot of the article in a browser card (highlighter sweep on the quoted line) plus a lime `SOURCE` tag with outlet, date and who they quote. Mark unproven claims with a crimson `UNVERIFIED` stamp.
    - Make the captions word-synced from the transcript, never from the script.
    - Build each world as a real HTML/React interface with live counters.
 5. **Sound.**
@@ -37,6 +47,12 @@ The style still works, with one change:
 - the studio scenes use **either** a still or AI-generated presenter cut-out on the grey studio (ask the user which they prefer, and never invent a real person's likeness), **or** an empty studio where the caption block moves to the vertical centre and a single hero card or object replaces the presenter;
 - worlds carry a larger share of the video (about 60 %).
 
+## Talking-head variant (first build)
+Talking-head clips that are not matted (a presenter in their own room) are used as full-frame **TH scenes** instead of the grey studio: 1080×1920 crop, a slow push-in, one jump-cut punch per phrase, a top shade so the captions read, and cards over the chest. TH phrases put the caption block at `top: 64`.
+
+## Music energy
+The reference bed is ≈ 20 dB under the voice. For high-energy versions `audio.py` puts it ≈ 10 LU under, with extra ducking under speech, drops on world entries and risers into the flashes.
+
 ## Status
 - Analysis and rulebook: done, from a 27 s reference reel (not stored, described in numbers).
-- Engine (`template/tools/`), worked example (`example/`) and preview (`preview/`): to be added from the first build, following the repo's "Adding a new style" rules.
+- Engine, worked example and preview: done, from the first build (Dec 2026).

@@ -1,0 +1,86 @@
+/* Lime Studio engine styles. Stage is 1080x1920, everything absolutely positioned. */
+@font-face { font-family: "Inter"; src: url("fonts/Inter.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+
+:root {
+  --lime: #C7FF36; --crimson: #DF2056; --paper: #FBFDF2;
+  --ink: #0E0C0D; --card: #141414; --card2: #1D1D1D; --line: #2A2A2A;
+  --serif-dark: #D9D9D9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+body { font-family: "Inter", sans-serif; font-variation-settings: "opsz" 32; color: #fff; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+.layer { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.hidden { display: none !important; }
+
+/* worlds */
+.bg-green { background:
+    radial-gradient(ellipse 70% 42% at 50% 52%, rgba(64,92,20,.55) 0%, rgba(27,37,20,.75) 38%, rgba(5,10,4,1) 78%),
+    #050A04; }
+.bg-green::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 120% 80% at 50% 50%, transparent 55%, rgba(0,0,0,.65) 100%); }
+.bg-crimson { background: #0b0306; }
+.bg-crimson img { position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); object-fit: cover;
+  filter: blur(34px) brightness(.42) saturate(.2); }
+.bg-crimson::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 55%, rgba(120,20,45,.55), rgba(40,8,16,.75) 60%, rgba(0,0,0,.92) 100%);
+  mix-blend-mode: normal; }
+
+/* talking head */
+#th { overflow: hidden; }
+#th img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 40%; }
+#th .shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 26%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 62%, rgba(0,0,0,.35) 100%); }
+
+/* captions */
+.cap { position: absolute; left: 84px; top: 150px; width: 912px; }
+.cap .lead, .cap .trail { font-family: "Serif"; font-style: italic; font-weight: 400; font-size: 58px; line-height: 1.02;
+  color: var(--serif-dark); letter-spacing: -0.005em; }
+.cap .lead { margin-bottom: 4px; }
+.cap .trail { margin-top: 8px; padding-left: 6px; }
+.cap .w { display: inline-block; margin-right: 0.22em; will-change: filter, opacity; }
+.cap .key { font-weight: 900; font-size: 176px; line-height: .9; letter-spacing: -0.035em; color: #fff; white-space: nowrap;
+  transform-origin: 0% 60%; text-shadow: 0 6px 40px rgba(0,0,0,.35); }
+
+/* UI kit */
+.card { position: absolute; background: var(--card); border: 1.5px solid var(--line); border-radius: 34px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05); }
+.card.lite { background: #fff; color: var(--ink); border-color: #fff; }
+.card.lime { border: 3px solid var(--lime); box-shadow: 0 0 0 1px rgba(199,255,54,.2), 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(199,255,54,.15); }
+.card.red { border: 3px solid var(--crimson); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(223,32,86,.22); }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; height: 62px; padding: 0 28px; border-radius: 40px;
+  font-weight: 700; font-size: 28px; white-space: nowrap; }
+.pill.white { background: #F2F2F0; color: var(--ink); }
+.pill.black { background: #0E0E0E; color: #fff; border: 1.5px solid #333; }
+.pill.lime { background: var(--lime); color: #0b1200; }
+.pill.red { background: var(--crimson); color: #fff; }
+.pill.outline { background: transparent; color: var(--lime); border: 2.5px solid var(--lime); height: 52px; font-size: 24px; letter-spacing: .06em; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: currentColor; display: inline-block; }
+.chip { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 18px; border-radius: 12px;
+  font-weight: 800; font-size: 24px; letter-spacing: .04em; }
+.chip.lime { background: var(--lime); color: #0b1200; }
+.chip.red { background: var(--crimson); color: #fff; }
+.chip.grey { background: #2b2b2b; color: #cfcfcf; }
+.meta { font-family: "Serif"; font-style: italic; font-weight: 400; color: #9a9a9a; }
+.label { font-weight: 700; color: #fff; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.stamp { position: absolute; font-weight: 900; letter-spacing: .06em; color: var(--crimson); border: 7px solid var(--crimson);
+  border-radius: 16px; padding: 6px 22px; background: rgba(223,32,86,.08); }
+.browser { overflow: hidden; }
+.browser .bar { height: 74px; display: flex; align-items: center; gap: 12px; padding: 0 24px; background: #1c1c1c; border-bottom: 1.5px solid #2a2a2a; }
+.browser .bar i { width: 16px; height: 16px; border-radius: 50%; background: #444; display: inline-block; }
+.browser .url { margin-left: 14px; flex: 1; height: 44px; border-radius: 22px; background: #0f0f0f; color: #bdbdbd; font-size: 22px;
+  display: flex; align-items: center; padding: 0 20px; gap: 10px; overflow: hidden; white-space: nowrap; }
+.browser img { display: block; width: 100%; }
+.hl { position: absolute; background: rgba(199,255,54,.62); mix-blend-mode: multiply; border-radius: 6px; transform-origin: 0 50%; }
+.row { position: absolute; left: 34px; right: 34px; height: 104px; border-radius: 22px; background: var(--card2); display: flex; align-items: center;
+  padding: 0 26px; gap: 22px; font-size: 32px; font-weight: 700; }
+.row .r { margin-left: auto; }
+.bar-track { position: absolute; height: 46px; border-radius: 23px; background: #262626; overflow: hidden; }
+.bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 23px; }
+.src { position: absolute; display: flex; align-items: center; gap: 12px; font-size: 24px; color: #cfcfcf; font-weight: 600; }
+.src b { color: #0b1200; background: var(--lime); border-radius: 8px; padding: 4px 10px; font-size: 20px; letter-spacing: .08em; }
+#fx canvas { position: absolute; inset: 0; }
+#flash { background: #fff; opacity: 0; }

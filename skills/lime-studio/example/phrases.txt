@@ -1,0 +1,38 @@
+@segment th1
+Imagine your bank account could be [Emptied] overnight
+and your bank wouldn't even [Know] it happened
+@segment u1
+a cybersecurity agency from [Germany] is investigating this right now
+@segment u2
+there is a rumor that an AI lab has cracked [RSA-2048]
+that's +the [Lock] protecting
+your online [Banking]
+your card [Payments]
+your [Passwords]
+and almost every single [Website] that you log into
+@segment u4
+it is built on one giant [Number]
+that would take normal computers [Billions] of years to break
+@segment u5
+but if AI can break it in [Days]
+@segment th2
+hackers could pretend to be [Your Bank]
+and sign payments as if they were [You]
+@segment u6
+but here's the [Truth]
+no AI lab has actually [Claimed] this
+and nobody's shown any [Proof]
+@segment u7
+the biggest RSA [Number] anyone has publicly cracked
+is still way [Smaller]
+@segment u8
+so don't [Panic]
+but do this [Today]
+@segment th3
+turn on an [Authenticator] app
+or [Passkeys] for your bank
+not just [SMS Codes]
+@segment u9
+I will create a whole [Series] of videos
+showing you ~that how you can keep yourself [Secure]
+in this age of [Uncertainty]

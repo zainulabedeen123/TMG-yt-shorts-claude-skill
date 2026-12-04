@@ -1,6 +1,10 @@
 # Lime Studio
 
-*Preview coming with the first video built in this style.*
+[![Lime Studio preview](preview/poster.jpg)](preview/preview.mp4)
+
+![strip](preview/strip.jpg)
+
+**[Watch the 9:16 example (55 s)](preview/preview.mp4)**: a cyber-security explainer built from three 4-5 s talking-head clips and a voiceover, with the real news sources on screen.
 
 A talking-head Short that cuts between a **clean grey studio** and **full-screen dark app worlds**.
 
@@ -26,3 +30,7 @@ A talking-head Short that cuts between a **clean grey studio** and **full-screen
 - `SKILL.md`: instructions for Claude.
 - `template/EDITING_GUIDELINES.md`: the rulebook.
 - `template/STYLE_NOTES_reference.md`: the measured reference, beat by beat.
+- `template/tools/`: the engine (Python + Playwright + Chrome, no Node), caption builder, renderer, music + SFX synth and mastering, VibezCut project builder.
+- `template/assets/fonts/`: Inter + Instrument Serif Italic (OFL).
+- `example/`: the first build's scene file, caption phrases and source list.
+- `preview/`: poster, strip, GIF, MP4, contact sheet.

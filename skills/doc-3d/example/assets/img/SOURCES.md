@@ -1,0 +1,37 @@
+# Image sources
+
+| File | Source | Note |
+|---|---|---|
+| clouds.jpg | generated: bytedance-seed/seedream-5-5 | Dense soft white cumulus clouds filling the entire frame edge to edge, misty, backlit, against a dark grey sky showing only in small gaps, photoreal, no horizon |
+| hallway.jpg | generated: bytedance-seed/seedream-5-5 | Warm brown wood-panelled hallway wall seen straight on, tall moulded rectangular panels, a small black and brass wall sconce lamp at the top centre casting a so |
+| harbour.jpg | generated: bytedance-seed/seedream-5-5 | Sepia toned old photograph style view of a 19th-century French harbour town at the coast, sailing boats and masts on calm water in the lower third, stone houses |
+| studio.jpg | generated: bytedance-seed/seedream-5-5 | Interior of a 19th-century painter's studio, tall arched window on the left with soft grey daylight, a tall wooden easel in the lower right holding a blank whit |
+| whitewall.jpg | generated: bytedance-seed/seedream-5-5 | Plain white textured plaster gallery wall, soft daylight from the top left, subtle horizontal texture, completely empty, photoreal |
+| mat.jpg | generated: bytedance-seed/seedream-5-5 | Top-down photo of a dark green self-healing cutting mat with thin white grid lines and small numbers along the edges, soft even light, completely empty, photore |
+| picwall.jpg | generated: bytedance-seed/seedream-5-5 | Dark taupe textured fabric wallpaper wall in a quiet museum, a slim brass picture light mounted near the top centre casting warm light down onto the empty wall  |
+| gridwall.jpg | generated: bytedance-seed/seedream-5-5 | Very dark burnt orange wall with a fine thin light square grid pattern drawn on it, deep shadows, dim even light, empty, photoreal texture |
+| concrete.jpg | generated: bytedance-seed/seedream-5-5 | Top-down macro photo of a dark charcoal grunge concrete floor, scratches, dust specks and faint stains, moody low light, photoreal texture |
+| hand_push.jpg | generated: bytedance-seed/seedream-5-5 | Top-down photo of a single right hand, palm down, fingers together and slightly spread, pushing forward as if sliding a card, the forearm entering from the bott |
+| hand_brush.jpg | generated: bytedance-seed/seedream-5-5 | Top-down photo of a right hand holding a thin wooden artist's paintbrush like a pencil, orange paint on the brush tip, the brush tip pointing to the upper left, |
+| bluewall.jpg | generated: bytedance-seed/seedream-5-5 | Dark blue-grey textured wall in an empty gallery, cool moody light, faint vertical shadows, empty, cinematic, photoreal |
+| cathedral.jpg | https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Claude_Monet_-_Rouen_Cathedral%2C_West_Fa%C3%A7ade%2C_Sunlight_-_Google_Art_Project.jpg/1920px-Claude_Monet_-_Rouen_Cathedral%2C_West_Fa%C3%A7ade%2C_Sunlight_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Rouen_Cathedral,_West_Fa%C3%A7ade,_Sunlight_-_Google_Art_Project.jpg |
+| lilies.jpg | https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/1920px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg |
+| monet_photo.jpg | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Claude_Monet_1899_Nadar.jpg/1920px-Claude_Monet_1899_Nadar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar.jpg |
+| charivari.jpg | https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Le_Charivari%2C_trente-sixi%C3%A8me_ann%C3%A9e%2C_samedi_21_d%C3%A9cembre_1867%2C_2018.0.1874.jpg/1920px-Le_Charivari%2C_trente-sixi%C3%A8me_ann%C3%A9e%2C_samedi_21_d%C3%A9cembre_1867%2C_2018.0.1874.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Le_Charivari,_trente-sixi%C3%A8me_ann%C3%A9e,_samedi_21_d%C3%A9cembre_1867,_2018.0.1874.jpg |
+| havre_print.jpg | https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Le_port_du_Havre._-_Fuite_du_roi_%2826_F%C3%A9vrier%29_-_estampe_-_btv1b53013731w.jpg/1920px-Le_port_du_Havre._-_Fuite_du_roi_%2826_F%C3%A9vrier%29_-_estampe_-_btv1b53013731w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Le_port_du_Havre._-_Fuite_du_roi_(26_F%C3%A9vrier)_-_estampe_-_btv1b53013731w.jpg |
+| sunrise.jpg | https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/1920px-Monet_-_Impression%2C_Sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg |
+| nadar_atelier.jpg | https://upload.wikimedia.org/wikipedia/commons/4/4c/Nadar_atelier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Nadar_atelier.jpg |
+| catalogue1874.jpg | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Premi%C3%A8re_exposition%2C_Catalogue%2C_1874.djvu/page1-1920px-Premi%C3%A8re_exposition%2C_Catalogue%2C_1874.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Premi%C3%A8re_exposition,_Catalogue,_1874.djvu |
+| haystacks.jpg | https://upload.wikimedia.org/wikipedia/commons/b/b8/Wheatstacks_%28End_of_Summer%29%2C_1890-91_%28190_Kb%29%3B_Oil_on_canvas%2C_60_x_100_cm_%2823_5-8_x_39_3-8_in%29%2C_The_Art_Institute_of_Chicago.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled | Wikimedia Commons, public domain/CC0: https://commons.wikimedia.org/wiki/File:Wheatstacks_(End_of_Summer),_1890-91_(190_Kb);_Oil_on_canvas,_60_x_100_cm_(23_5-8_x_39_3-8_in),_The_Art_Institute_of_Chicago.jpg |
+| harbour.jpg | generated: bytedance-seed/seedream-5-5 | Sepia toned old photograph style view of a 19th-century French fishing harbour at the coast, wooden sailing boats with tall masts on calm water in the lower thi |
+| bluewall.jpg | generated: bytedance-seed/seedream-5-5 | Flat dark blue-grey textured plaster wall seen straight on, filling the whole frame, cool moody light from above, subtle vignette, empty, cinematic, photoreal |
+| studio.jpg | generated: bytedance-seed/seedream-5-5 | Interior of a 19th-century painter's studio, tall arched window on the left with soft grey daylight, a tall wooden easel in the lower middle-right holding one l |
+
+Where a file is listed twice (harbour, bluewall, studio), the later row is the regenerated version that ships.
+
+## Derived files
+| File | Made from | How |
+|---|---|---|
+| cut_monet_photo.png | monet_photo.jpg (Nadar, 1899, public domain) | `images.py cutout`, trimmed |
+| cut_hand_brush.png | hand_brush.jpg (Seedream) | `images.py cutout`, trimmed; brush tip at (0.15, 0.105) of the cut |
+| cut_hand_push.png | hand_push.jpg (Seedream) | `images.py cutout`, trimmed |

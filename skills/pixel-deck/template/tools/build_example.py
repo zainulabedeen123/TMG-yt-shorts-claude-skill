@@ -9,7 +9,7 @@ from deck import Scene, W
 
 out = sys.argv[1] if len(sys.argv) > 1 else "."
 U.setup(out, dur=48.43, accent="#ff6a2b")
-U.face(cx=548, eye_y=445, card_scale=1.7, close_scale=3.0, close_eye=0.35)
+U.face(cx=548, eye_y=445, card_scale=1.45, close_scale=3.0, close_eye=0.35)
 GH, HV = "assets/img/github_mark.png", "assets/img/harvard_arms.png"
 CR = "assets/img/coderabbit_mark.svg"
 MS = 0.9

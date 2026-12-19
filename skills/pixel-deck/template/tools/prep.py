@@ -7,11 +7,13 @@ Run from the project folder. It:
   2. takes the voice exactly as recorded to assets/voice/voice.wav (48 kHz; no denoise, no gate),
   3. writes word timings to assets/words.json and prints every word WITH ITS INDEX (captions() uses indices),
   4. saves assets/face/probe.jpg (read the point between the eyes from it: U.face(cx=, eye_y=) in build.py),
-  5. makes the sound kit if it is missing.
+  5. makes the sound kit if it is missing,
+  6. cuts the presenter out to assets/face/cutout.webm (slow: about 2 frames per second on CPU, so run prep in the
+     background). The head breaks out above the presenter card through this cutout; --no-cutout skips it.
 """
 import sys, os, subprocess, json, argparse
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
-ap = argparse.ArgumentParser(); ap.add_argument("video")
+ap = argparse.ArgumentParser(); ap.add_argument("video"); ap.add_argument("--no-cutout", action="store_true")
 a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
 for d in ("assets/face", "assets/voice", "assets/img", "assets/music", "assets/sfx", "compositions"): os.makedirs(d, exist_ok=True)
@@ -20,17 +22,17 @@ for d in ("assets/face", "assets/voice", "assets/img", "assets/music", "assets/s
 def run(cmd): subprocess.run(cmd, check=True)
 
 
-print("1/5 picture")
+print("1/6 picture")
 run(["ffmpeg", "-v", "error", "-y", "-i", a.video, "-r", "30", "-an", "-c:v", "libx264", "-crf", "16", "-g", "15", "-pix_fmt", "yuv420p", "assets/face/face.mp4"])
 info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json",
                                   "assets/face/face.mp4"], capture_output=True, text=True).stdout)
 w, h = info["streams"][0]["width"], info["streams"][0]["height"]; dur = float(info["format"]["duration"])
 print(f"   {w}x{h}, {dur:.2f} s")
 
-print("2/5 voice")
+print("2/6 voice")
 run(["ffmpeg", "-v", "error", "-y", "-i", a.video, "-vn", "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", "assets/voice/voice.wav"])
 
-print("3/5 word timings")
+print("3/6 word timings")
 try:
     import numpy as np
     from faster_whisper import WhisperModel
@@ -48,11 +50,14 @@ except Exception as e:
 json.dump({"duration": round(dur, 3), "words": words}, open("assets/words.json", "w", encoding="utf-8"), indent=1)
 print("   " + " ".join(f'{i}:{x["w"]}@{x["s"]}' for i, x in enumerate(words)))
 
-print("4/5 probe frame")
+print("4/6 probe frame")
 run(["ffmpeg", "-v", "error", "-y", "-ss", str(min(3, dur / 2)), "-i", "assets/face/face.mp4", "-frames:v", "1", "-q:v", "3", "assets/face/probe.jpg"])
 print("   read the point between the eyes (x, y in source pixels) from assets/face/probe.jpg -> U.face(cx=, eye_y=)")
 
-print("5/5 sound kit")
+print("5/6 sound kit")
 if not os.path.exists("assets/sfx/click.wav"):
     run([sys.executable, os.path.join(here, "sfx_make.py"), "assets/sfx"])
+if not a.no_cutout:
+    print("6/6 cutout (slow: about 2 frames per second on CPU)")
+    subprocess.run("npx hyperframes remove-background assets/face/face.mp4 -o assets/face/cutout.webm --quality best", shell=True, check=True)
 print("done. Next: plan one beat per sentence from the word list, write tools/build.py, run it.")

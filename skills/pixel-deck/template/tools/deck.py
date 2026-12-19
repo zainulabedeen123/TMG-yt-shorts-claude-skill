@@ -10,7 +10,7 @@ out left or flipping away. A black cursor clicks through them. Every element lan
 A build script (tools/build.py) does:
     import deck as U, kit as K
     U.setup(".", dur=48.5)
-    U.face(cx=548, eye_y=445, card_scale=1.7, close_scale=2.6)
+    U.face(cx=548, eye_y=445, card_scale=1.45, close_scale=2.6)
     s = U.Scene("hook", 0.0, 2.5)                       # layout="split" (default) or "full"
     s.title("GitHub", t=0.05, logo="assets/img/github_mark.png", invert=True)
     c = K.pr_card(s, t=0.1, owner="you", repo="my-tool")
@@ -27,8 +27,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 OUT = "."; C = "compositions"; W, H = 1080, 1920; DUR = 30.0
 WORDS = []; SCENES = []; SFX = []; CAPS = []
-FACE = dict(src="assets/face/face.mp4", vlen=None, cx=540, eye_y=440, card_scale=1.7, close_scale=2.6, close_eye=0.34, sw=1080, sh=1920)
-CARD_X0, CARD_X1, CARD_TOP, CARD_EYE = 108, 972, 1300, 1530
+FACE = dict(src="assets/face/face.mp4", cutout="assets/face/cutout.webm", vlen=None, cx=540, eye_y=440, card_scale=1.7, close_scale=2.6, close_eye=0.34, sw=1080, sh=1920)
+CARD_X0, CARD_X1 = 108, 972                          # width of the UI cards in the top half
+FC_X0, FC_X1, FC_TOP, FC_EYE, FC_R = 200, 880, 1310, 1390, 46   # the presenter card: inset square, the head breaks out above FC_TOP
 CAP_Y = {"split": 1012, "full": 1330}
 TITLE_Y = 196; PILL_Y = 268                          # title centre line, app pill top
 BG = "#141414"; YELLOW = "#f7d64a"; NAVY = "#16233f"; MUTED = "#6b7280"; GREEN = "#1f9d55"; RED = "#e5484d"
@@ -594,18 +595,20 @@ def build(music="assets/music/music.wav", music_vol=0.32, voice="assets/voice/vo
     has_caps = _caps_comp()
     F = FACE; vlen = min(F["vlen"] or DUR, DUR)
     k = F["card_scale"]; vw, vh = F["sw"] * k, F["sh"] * k
-    fx = 540 - F["cx"] * k; fy = CARD_EYE - F["eye_y"] * k
-    il, ir, it = CARD_X0 - fx, vw - (CARD_X1 - fx), CARD_TOP - fy
+    fx = 540 - F["cx"] * k; fy = FC_EYE - F["eye_y"] * k
+    il, ir, it = FC_X0 - fx, vw - (FC_X1 - fx), FC_TOP - fy
+    cut = os.path.exists(os.path.join(OUT, F["cutout"]))
     kc = F["close_scale"]; cw_, ch_ = F["sw"] * kc, F["sh"] * kc
     cx = 540 - F["cx"] * kc; cy = H * F["close_eye"] - F["eye_y"] * kc
-    vid = lambda i, st, tr: f'<video id="{i}" class="clip" src="{F["src"]}" data-start="0" data-duration="{vlen}" data-track-index="{tr}" muted playsinline style="{st}"></video>'
+    vid = lambda i, src, st, tr: f'<video id="{i}" class="clip" src="{src}" data-start="0" data-duration="{vlen}" data-track-index="{tr}" muted playsinline style="{st}"></video>'
     layers = f'''      <div id="wsplit" class="layer" style="opacity:0">
         <div class="layer" style="background:url(assets/img/world.png) 0 0 / {W}px {H}px no-repeat"></div>
         <img id="burst" src="assets/img/burst.png" alt="" style="position:absolute;left:{540 - 450}px;top:{560 - 450}px;width:900px;height:900px;opacity:.13">
-        {vid("vcard", f"position:absolute;left:{fx:.1f}px;top:{fy:.1f}px;width:{vw:.1f}px;height:{vh:.1f}px;clip-path:inset({it:.1f}px {ir:.1f}px 0px {il:.1f}px round 54px 54px 0 0)", 3)}
-        <div class="rim" style="left:{CARD_X0}px;top:{CARD_TOP}px;width:{CARD_X1 - CARD_X0}px;height:{H - CARD_TOP + 60}px"></div>
+        {vid("vcard", F["src"], f"position:absolute;left:{fx:.1f}px;top:{fy:.1f}px;width:{vw:.1f}px;height:{vh:.1f}px;clip-path:inset({it:.1f}px {ir:.1f}px 0px {il:.1f}px round {FC_R}px {FC_R}px 0 0)", 3)}
+        <div class="rim" style="left:{FC_X0}px;top:{FC_TOP}px;width:{FC_X1 - FC_X0}px;height:{H - FC_TOP + 60}px"></div>
+        {vid("vcut", F["cutout"], f"position:absolute;left:{fx:.1f}px;top:{fy:.1f}px;width:{vw:.1f}px;height:{vh:.1f}px;clip-path:inset(0px {ir + 3:.1f}px {vh - it - 60:.1f}px {il + 3:.1f}px)", 5) if cut else ""}
       </div>
-      <div id="wfull" class="layer" style="opacity:0">{vid("vclose", f"position:absolute;left:{cx:.1f}px;top:{cy:.1f}px;width:{cw_:.1f}px;height:{ch_:.1f}px", 4)}</div>'''
+      <div id="wfull" class="layer" style="opacity:0">{vid("vclose", F["src"], f"position:absolute;left:{cx:.1f}px;top:{cy:.1f}px;width:{cw_:.1f}px;height:{ch_:.1f}px", 4)}</div>'''
     js = [f'tl.to("#burst", {{ rotation: {DUR * 4:.0f}, duration: {DUR}, ease: "none" }}, 0);']
     for s in SCENES:
         on = "#wsplit" if s.layout == "split" else "#wfull"
@@ -640,7 +643,7 @@ def build(music="assets/music/music.wav", music_vol=0.32, voice="assets/voice/vo
       #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; background: {BG}; }}
       .host {{ position: absolute; inset: 0; }}
       .layer {{ position: absolute; inset: 0; overflow: hidden; }}
-      .rim {{ position: absolute; border-radius: 54px 54px 0 0; border: 2px solid rgba(255,255,255,.32); border-bottom: none; }}
+      .rim {{ position: absolute; border-radius: {FC_R}px {FC_R}px 0 0; border: 3px solid rgba(255,255,255,.55); border-bottom: none; }}
     </style>
   </head>
   <body>

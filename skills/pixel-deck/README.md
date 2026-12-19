@@ -6,13 +6,13 @@
 
 **[Watch the 9:16 example (48.4 s)](preview/preview.mp4)**
 
-A talking-head **explainer / documentary-style Short (9:16)** where you sit in a rounded card at the bottom of a dark
+A talking-head **explainer / documentary-style Short (9:16)** where you sit in an inset light-grey square card (your cut-out head breaking out above its top edge) at the bottom of a dark
 grid world, and white UI cards act out every sentence above you in light 3D. A small original pixel robot, **Bit**,
 hops between the cards' corners and changes props as the story moves.
 
 **Two layouts, hard cuts**
 - **Split:** a near-black world with a faint grid and a dim turning accent burst. A bold section title (with a real logo
-  or a white app pill), the UI card, a caption pill, and you in the rounded card below.
+  or a white app pill), the UI card, a caption pill, and you in the square card below, head popping out over its top.
 - **Full:** a chest-up close-up of you, for the "why?" beats, opinion lines and the CTA.
 
 **Cards and moves**

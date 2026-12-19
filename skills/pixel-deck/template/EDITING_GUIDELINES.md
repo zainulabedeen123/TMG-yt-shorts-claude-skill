@@ -1,6 +1,6 @@
 # Pixel Deck: editing guidelines
 
-Style 14. A talking-head explainer Short (9:16, 30 fps) in which the presenter sits in a rounded card at the bottom of a
+Style 14. A talking-head explainer Short (9:16, 30 fps) in which the presenter sits in an inset square card (head cut out and breaking out above it) at the bottom of a
 near-black grid world, and white UI cards act out every sentence above them in light 3D, while a small pixel robot
 ("Bit") hops around the cards. The source reel's analysis is in `STYLE_NOTES_reference.md`.
 
@@ -22,7 +22,7 @@ Read this file before every build. Numbers are frame pixels of the 1080 x 1920 f
 
 | Layout | What is on screen |
 |---|---|
-| `split` (default) | `#141414` world with a faint 42 px grid and a dim accent burst turning slowly behind the content (opacity .13). Section title at y≈196, optional white app pill under it (y 268). UI cards in the content zone **x 108-972, y ~360-950**. Caption pill at y≈1012. Presenter card x 108-972 from y 1300 to the bottom, 54 px top radius, thin light rim. |
+| `split` (default) | `#141414` world with a faint 42 px grid and a dim accent burst turning slowly behind the content (opacity .13). Section title at y≈196, optional white app pill under it (y 268). UI cards in the content zone **x 108-972, y ~360-950**. Caption pill at y≈1012. Presenter card (constants `FC_*` in deck.py) x 200-880 from y 1310 to the bottom, 46 px top radius, thin white rim; the footage's own light backdrop fills it. The head breaks out above the card top through `assets/face/cutout.webm` (made by prep.py; without it the head is simply clipped at the card top). |
 | `full` | Full-frame close-up of the presenter (no grid), caption pill at y≈1330. Used for the "why?" beat, the opinion line and the CTA. |
 
 Cuts between layouts are hard cuts on the first word of the sentence. Between two split scenes the cards change by a
@@ -34,8 +34,9 @@ every scene. Rhythm: a new scene every 2.5-5 s; a full close-up every ~10-15 s t
 
 `U.face(cx, eye_y, card_scale, close_scale, close_eye)`:
 - `cx`, `eye_y`: the point between the eyes in the source video, read from `assets/face/probe.jpg`.
-- `card_scale`: source → frame scale in the bottom card. Aim for the eyes at y≈1530 (fixed) and the head about
-  280-320 px wide, so the card shows head and shoulders with ~50 px of headroom under the card top.
+- `card_scale`: source → frame scale in the bottom card. The eyes sit at y≈1390 (fixed), 80 px under the card
+  top, so the top of the head pokes ~110-140 px above the card. Aim for the head about 200-230 px wide (shoulders reach
+  the card sides). Shoot on a light plain backdrop: it becomes the card's square background.
 - `close_scale` / `close_eye`: the full close-up. Eyes at 0.33-0.36 of the height, head 450-520 px wide (chest-up).
 - Footage: a seated or standing presenter on a plain light backdrop, centred, looking into the lens. Full-body
   avatar footage works but is upscaled ×1.7-3 and goes soft: say so in the hand-off. 4K or a closer camera is better.

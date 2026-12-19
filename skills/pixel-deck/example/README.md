@@ -13,7 +13,8 @@ npx hyperframes render . --fps 30 --quality delivery -o renders/raw.mp4
 python tools/finish.py renders/raw.mp4 renders/final.mp4
 ```
 
-Compare the result with `preview/`.
+`assets/face/cutout.webm` is the presenter cut out of `face.mp4` (made by `prep.py`, compressed for the repo); it lets the
+head break out above the presenter card. Compare the result with `preview/`.
 
 ## Beat table
 
